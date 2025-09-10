@@ -1,0 +1,59 @@
+#spring.application.name=ai
+#spring.ai.mcp.server.name=mcp-server
+#spring.ai.mcp.server.version=1.0.0
+
+#spring.ai.dashscope.api-key = "123456"
+#spring.ai.openai.api-key = "123456"
+file:
+  uploads: D:\Javaprojects\ai\src\main\java\com\liyong\ai\uploads
+
+spring:
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 200MB
+      max-request-size: 200MB
+  profiles:
+    active: dev
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/ai
+    username: root
+    password: 123456
+  ai:
+    mcp:
+      server:
+        name: mcp-server
+        version: 1.0.0
+
+    dashscope:
+      api-key: 123456
+    openai:
+      api-key: 123456
+  application:
+    name: ai
+  data:
+    mongodb:
+      uri: mongodb+srv://root:ly54088088@cluster0.0btze0w.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.liyong.ai.controller
+
+
+search-api:
+  api-key: PMJceNUsvP9DHQwTZuT5RW5f
+
+#spring.main.banner-mode=off
+#spring.main.web-application-type=none
+#  main:
+#    web-application-type: none
+#    banner-mode: off

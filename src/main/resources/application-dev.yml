@@ -1,0 +1,8 @@
+ai:
+  server:
+    base-url: http://172.16.51.231:11434
+    api-key: sk-1de4811f41bc4fff991f41d8eee39aad
+  deepseek:
+    base-url: https://api.deepseek.com
+    model: deepseek-reasoner
+    api-key: sk-1de4811f41bc4fff991f41d8eee39aad

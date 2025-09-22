@@ -63,6 +63,10 @@ export const chatWithRag = (message,chatId) => {
   return request.get("/chat/rag",{params:{message, chatId}})
 }
 
+export const finetuneOnServer=(form)=>{
+  return request.post("/chat/rag",form)
+}
+
 export default {
   // request,
   uploadFile,

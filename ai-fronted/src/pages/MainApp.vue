@@ -112,7 +112,8 @@ const addMessage = (content, isUser) => {
   messages.value.push({
     content,
     isUser,
-    time: new Date().getTime()
+    time: new Date().getTime(),
+    chatId:chatId.value
   })
 }
 
@@ -224,6 +225,7 @@ const items: ConversationsProps['items'] = Array.from({ length: 20 }).map((_, in
 
   return {
     key: `item${index + 1}`,
+    id:chatId.value,
     label: `Conversation ${timestamp + index * 60 * 60}`,
     timestamp: timestamp + index * 60 * 60,
     group: index <= 3 ? '今天' : '明天',
@@ -335,21 +337,21 @@ const groupable: ConversationsProps['groupable'] = {
                       loading = true
                       let index = items.length
                       let timestamp= Date.now()
-                      let new_item = {
-                        key: `item${index + 1}`,
-                        label: `Conversation ${timestamp}`,
-                        timestamp: timestamp,
-                        group: '刚刚',
-                      }
-                      items=[new_item,...items]
+                      // let new_item = {
+                      //   key: `item${index + 1}`,
+                      //   label: `Conversation ${timestamp}`,
+                      //   timestamp: timestamp,
+                      //   group: '刚刚',
+                      // }
+                      // items=[new_item,...items]
 
-                      let new_bubble={
-                          placement:'start',
-                          content:value,
-                          a:h(UserOutlined),
-                          isHideAvatar:false,
-                      }
-                      history=[...history, new_bubble]
+                      // let new_bubble={
+                      //     placement:'start',
+                      //     content:value,
+                      //     a:h(UserOutlined),
+                      //     isHideAvatar:false,
+                      // }
+                      // history=[...history, new_bubble]
                       try{
                         sendMessage(value)
                       }catch (e) {

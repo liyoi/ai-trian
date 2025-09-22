@@ -248,7 +248,7 @@
 <script lang="ts">
 import { defineComponent } from "vue";
 import { QuestionCircleOutlined, SearchOutlined } from "@ant-design/icons-vue";
-import {chatWithLoveApp} from "../api/index.js"
+import {chatWithLoveApp, finetuneOnServer} from "../api/index.js"
 
 // import {} from "@api/"
 export default defineComponent({
@@ -327,8 +327,15 @@ export default defineComponent({
       }
     },
     handleSubmit() {
+      finetuneOnServer(this.form).then(e=>{
+        if(200<=e.status && e.status<300){
+          console.log("提交的表单数据: ", this.form);
+        }
 
-      console.log("提交的表单数据: ", this.form);
+      }).catch(e=>{
+
+      })
+
     },
   },
 });
